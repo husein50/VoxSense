@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="VoxSense uses deep learning to reveal the emotions expressed in speech.">
+  <title>VoxSense — AI That Listens Beyond Words</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="VoxSense home">
+      <span class="brand-mark"><span></span><span></span><span></span><span></span><span></span></span>
+      <span>vox<span class="brand-accent">sense</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a><a href="#how-it-works">How it works</a>
+      <a href="#model">About the model</a><a href="#emotions">Emotion guide</a>
+      <a class="nav-cta" href="#analyze">Analyze speech <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> SPEECH INTELLIGENCE, REIMAGINED</div>
+        <h1>Every voice<br>has a <span class="gradient-text">story.</span></h1>
+        <p class="hero-lede">Discover the emotions hidden within speech using advanced deep learning. Beyond the words, hear what the voice is expressing.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#analyze">Start analysis <span>↗</span></a>
+          <a class="button button-quiet" href="#how-it-works">Explore technology <span>↓</span></a>
+        </div>
+        <div class="hero-proof"><span class="proof-icon">✳</span><span>8 emotion classes</span><i></i><span>CNN + BiLSTM ensemble</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Decorative audio waveform visualization">
+        <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+        <div class="visual-core"><div class="core-ring"></div><div class="core-symbol">V</div><span class="core-caption">VOICE / SIGNAL</span></div>
+        <div class="waveform hero-wave" id="heroWave" aria-hidden="true"></div>
+        <div class="floating-chip chip-top"><span class="chip-dot cyan"></span> SIGNAL DETECTED</div>
+        <div class="floating-chip chip-bottom"><span class="chip-spark">✦</span> Emotion is more than words</div>
+      </div>
+      <div class="hero-bottom"><span>01 / LISTEN DEEPER</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+    </section>
+
+    <section class="trust-strip">
+      <div><span class="strip-label">POWERED BY</span><strong>DEEP LEARNING</strong></div>
+      <div><span class="strip-label">FEATURE ENGINEERING</span><strong>LOG-MEL SPECTROGRAMS</strong></div>
+      <div><span class="strip-label">MODEL ARCHITECTURE</span><strong>CNN + BiLSTM ENSEMBLE</strong></div>
+      <div><span class="strip-label">TRAINING DATA</span><strong>RAVDESS</strong></div>
+    </section>
+
+    <section class="section-shell workspace-section" id="analyze">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE VOICE LAB / 01</div><h2>Turn sound into <span class="gradient-text">insight.</span></h2></div>
+        <p>Upload a recording and let VoxSense analyze the emotional expression carried by the voice.</p>
+      </div>
+      <div class="workspace-grid">
+        <div class="panel upload-panel">
+          <div class="panel-top"><div><span class="step-label">01 — INPUT</span><h3>Audio source</h3></div><span class="live-indicator"><i></i> READY</span></div>
+          <input id="audioInput" type="file" accept=".wav,.mp3,.flac,.ogg,.m4a,audio/*" hidden>
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose an audio file or drop it here">
+            <div class="upload-glyph"><span>↑</span></div>
+            <h4>Drop your audio here</h4><p>or <button type="button" class="text-button" id="browseButton">browse files</button></p>
+            <span class="format-note">WAV · MP3 · FLAC · OGG · M4A <b>·</b> UP TO 30 MB</span>
+          </div>
+          <div class="file-card hidden" id="fileCard">
+            <div class="file-icon">♫</div><div class="file-meta"><strong id="fileName">audio.wav</strong><span id="fileDetails">0 MB · Audio file</span></div>
+            <button class="icon-button" id="removeFile" aria-label="Remove selected audio">×</button>
+          </div>
+          <audio id="audioPreview" controls class="audio-preview hidden"></audio>
+          <div class="upload-error hidden" id="uploadError" role="alert"></div>
+          <button class="button button-primary analyze-button" id="analyzeButton" disabled>Analyze emotion <span>↗</span></button>
+          <p class="privacy-note"><span>◇</span> Your recording is processed temporarily and is not stored by VoxSense.</p>
+        </div>
+
+        <div class="panel result-panel" id="resultPanel" aria-live="polite">
+          <div class="panel-top"><div><span class="step-label">02 — ANALYSIS</span><h3>Emotion insights</h3></div><span class="result-state" id="resultState">AWAITING AUDIO</span></div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-radar"><span></span><span></span><span></span><b>V</b></div>
+            <h4>Your results will appear here</h4><p>Upload a voice recording to reveal its dominant emotional expression and the model's complete score distribution.</p>
+            <div class="empty-foot"><span>01 / UPLOAD</span><span>02 / ANALYZE</span><span>03 / DISCOVER</span></div>
+          </div>
+          <div class="loading-state hidden" id="loadingState">
+            <div class="loading-orb"><span></span><b>V</b></div><h4>Listening between the lines<span class="loading-dots">...</span></h4>
+            <p id="loadingMessage">Preparing audio features</p>
+            <div class="loading-track"><span></span></div>
+            <div class="loading-steps"><span class="active">FEATURES</span><span>INFERENCE</span><span>RESULTS</span></div>
+          </div>
+          <div class="results hidden" id="results">
+            <div class="dominant-result">
+              <div><span class="step-label">DOMINANT EMOTION</span><div class="emotion-result" id="dominantEmotion">—</div><p id="dominantDescription">Detected from the vocal signal</p></div>
+              <div class="score-ring" id="scoreRing"><div><strong id="dominantScore">—</strong><span>MODEL SCORE</span></div></div>
+            </div>
+            <div class="distribution-head"><div><span class="step-label">FULL DISTRIBUTION</span><h4>Emotion scores</h4></div><span>8 CLASSES</span></div>
+            <div class="score-list" id="scoreList"></div>
+            <p class="score-disclaimer" id="scoreNote">Model scores are not calibrated probabilities of correctness.</p>
+            <button class="button button-outline rerun-button" id="analyzeAgain">Analyze another recording ↗</button>
+          </div>
+        </div>
+      </div>
+      <div class="api-status"><span class="status-light" id="apiLight"></span><span id="apiStatus">Connecting to VoxSense API…</span><span class="api-endpoint">POST /predict</span></div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="section-shell">
+        <div class="section-heading"><div><div class="eyebrow">A CLEARER WAY TO LISTEN / 02</div><h2>From waveform<br>to <span class="gradient-text">understanding.</span></h2></div><p>A carefully designed inference pipeline transforms raw audio into a structured representation the model can interpret.</p></div>
+        <div class="process-grid">
+          <article class="process-card"><span class="process-number">01</span><div class="process-icon">⌁</div><h3>Capture the voice</h3><p>Start with a speech recording. The service converts it to mono audio at the model's required sample rate.</p><span class="process-tag">AUDIO INPUT</span></article>
+          <article class="process-card"><span class="process-number">02</span><div class="process-icon">▥</div><h3>Extract features</h3><p>Log-Mel, Delta and absolute-level features create a three-channel time-frequency representation.</p><span class="process-tag">FEATURE ENGINEERING</span></article>
+          <article class="process-card"><span class="process-number">03</span><div class="process-icon">⌘</div><h3>Learn the patterns</h3><p>CNN layers extract local acoustic patterns while a bidirectional LSTM models temporal context.</p><span class="process-tag">DEEP LEARNING</span></article>
+          <article class="process-card"><span class="process-number">04</span><div class="process-icon">✳</div><h3>Reveal the signal</h3><p>The selected ensemble combines model outputs to produce an emotion label and scores across eight classes.</p><span class="process-tag">MODEL OUTPUT</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell model-section" id="model">
+      <div class="model-copy"><div class="eyebrow">UNDER THE HOOD / 03</div><h2>Built to hear<br>the <span class="gradient-text">bigger picture.</span></h2><p>VoxSense uses a CNN + BiLSTM ensemble trained on the speech-only portion of RAVDESS. Its input combines complementary acoustic views of the same recording.</p>
+        <div class="model-points"><div><b>01</b><span><strong>CNN feature extraction</strong><small>Three convolutional blocks learn local time-frequency patterns.</small></span></div><div><b>02</b><span><strong>Bidirectional sequence learning</strong><small>A BiLSTM reads temporal context in both directions.</small></span></div><div><b>03</b><span><strong>Validation-selected ensemble</strong><small>Model members are selected using validation macro-F1, then their softmax outputs are averaged.</small></span></div></div>
+      </div>
+      <div class="architecture-card">
+        <div class="arch-top"><span>MODEL ARCHITECTURE</span><span class="arch-status"><i></i> CNN + BiLSTM</span></div>
+        <div class="arch-flow"><div class="arch-node"><small>INPUT FEATURES</small><strong>3 × 64 × 302</strong><span>Log-Mel · Delta · Absolute</span></div><div class="arch-connector">↓</div><div class="arch-node cnn-node"><small>CONVOLUTIONAL BLOCKS</small><strong>32 → 64 → 96</strong><span>Conv2D · BatchNorm · ReLU · MaxPool</span></div><div class="arch-connector">↓</div><div class="arch-node lstm-node"><small>SEQUENCE MODEL</small><strong>BiLSTM · 96 hidden</strong><span>Bidirectional temporal learning</span></div><div class="arch-connector">↓</div><div class="arch-node output-node"><small>CLASSIFICATION HEAD</small><strong>128 → 8 classes</strong><span>Mean + Max pooling · Softmax scores</span></div></div>
+        <p class="arch-footnote">Architecture and feature dimensions reflect the supplied training notebook.</p>
+      </div>
+    </section>
+
+    <section class="emotion-section" id="emotions"><div class="section-shell">
+      <div class="section-heading"><div><div class="eyebrow">A LANGUAGE BEYOND WORDS / 04</div><h2>Eight shades of <span class="gradient-text">expression.</span></h2></div><p>Explore the emotion categories the model is trained to recognize. Real vocal expression can be nuanced and context-dependent.</p></div>
+      <div class="emotion-grid">
+        <article class="emotion-card neutral"><span class="emotion-symbol">◉</span><h3>Neutral</h3><p>A relatively even vocal expression without a strong emotional signal.</p><span>01 / BALANCED</span></article>
+        <article class="emotion-card calm"><span class="emotion-symbol">〰</span><h3>Calm</h3><p>A gentle, relaxed expression with a composed vocal quality.</p><span>02 / SERENE</span></article>
+        <article class="emotion-card happy"><span class="emotion-symbol">✳</span><h3>Happy</h3><p>An upbeat expression often associated with positive energy.</p><span>03 / POSITIVE</span></article>
+        <article class="emotion-card sad"><span class="emotion-symbol">◡</span><h3>Sad</h3><p>A subdued expression that may carry a sense of low mood.</p><span>04 / SUBDUED</span></article>
+        <article class="emotion-card angry"><span class="emotion-symbol">ϟ</span><h3>Angry</h3><p>An intense expression that may convey frustration or displeasure.</p><span>05 / INTENSE</span></article>
+        <article class="emotion-card fearful"><span class="emotion-symbol">⌁</span><h3>Fearful</h3><p>An apprehensive expression that may signal worry or alarm.</p><span>06 / APPREHENSIVE</span></article>
+        <article class="emotion-card disgust"><span class="emotion-symbol">⟡</span><h3>Disgust</h3><p>An aversive expression associated with strong dislike or rejection.</p><span>07 / AVERSION</span></article>
+        <article class="emotion-card surprised"><span class="emotion-symbol">✧</span><h3>Surprised</h3><p>A sudden expressive response to something unexpected.</p><span>08 / UNEXPECTED</span></article>
+      </div>
+    </div></section>
+
+    <section class="closing-cta"><div class="closing-glow"></div><div class="eyebrow">YOUR NEXT CONVERSATION, HEARD DIFFERENTLY</div><h2>Listen beyond<br>the <span class="gradient-text">words.</span></h2><a class="button button-primary" href="#analyze">Analyze a voice <span>↗</span></a></section>
+  </main>
+
+  <footer class="footer"><div class="footer-main"><a class="brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span><span></span><span></span></span><span>vox<span class="brand-accent">sense</span></span></a><p>AI that listens beyond words.<br>Speech emotion recognition powered by deep learning.</p><div class="footer-links"><a href="#model">Model details</a><a href="https://huggingface.co/husseinNaem1/ser_model_artifacts" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a><a href="#" aria-label="GitHub repository placeholder">GitHub ↗</a></div></div><div class="footer-bottom"><span>© 2026 VOXSENSE. BUILT TO LISTEN DEEPER.</span><span>RAVDESS · PYTORCH · FASTAPI</span></div></footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
